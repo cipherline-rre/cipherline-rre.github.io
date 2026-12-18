@@ -129,7 +129,7 @@ export function assessPassphrase(passphrase) {
   const hints = [];
   if (tooShort) hints.push(`Au moins ${MIN_PASSPHRASE_LENGTH} caractères sont nécessaires.`);
   if (score < MIN_SCORE_WITHOUT_CONFIRMATION) {
-    hints.push('Le plus sûr : cliquez sur « Proposer une phrase » (6 mots tirés au hasard).');
+    hints.push('Le plus sûr : cliquez sur « Proposer un mot de passe » (6 mots tirés au hasard).');
     if (/\d/.test(p)) hints.push('Prénoms, dates et années se devinent facilement.');
     if (unique.length < tokens.length) hints.push('Évitez de répéter les mêmes mots.');
   }

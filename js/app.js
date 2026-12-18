@@ -22,7 +22,7 @@ const ERROR_MESSAGES = {
   UNSUPPORTED_VERSION:
     'Ce message a été créé avec une version plus récente de Cipherline. Utilisez la dernière version de l’outil.',
   DECRYPT_FAILED:
-    'Déchiffrement impossible : la phrase de passe est incorrecte ou le message a été modifié.',
+    'Déchiffrement impossible : le mot de passe est incorrect ou le message a été modifié.',
   WRONG_CONTENT_TYPE: 'Ce message ne contient pas un texte (probablement un fichier).',
 };
 const LINK_ERROR =
@@ -167,7 +167,7 @@ function onGenerate() {
   $('generated').textContent = phrase;
   $('generated-row').hidden = false;
   setStatus(
-    'Phrase proposée. Notez-la ou dictez-la au destinataire par un autre moyen (appel, de vive voix) : elle n’est enregistrée nulle part.',
+    'Mot de passe proposé. Notez-le ou dictez-le au destinataire par un autre moyen (appel, de vive voix) : il n’est enregistré nulle part.',
     'info',
   );
 }
@@ -234,14 +234,14 @@ async function onEncrypt() {
     return setStatus(`Message trop long (maximum ${formatSize(MAX_TEXT_BYTES)}).`, 'error');
   }
   if (Array.from(normalizePassphrase(pass)).length < MIN_PASSPHRASE_LENGTH) {
-    return setStatus(`La phrase de passe doit contenir au moins ${MIN_PASSPHRASE_LENGTH} caractères.`, 'error');
+    return setStatus(`Le mot de passe doit contenir au moins ${MIN_PASSPHRASE_LENGTH} caractères.`, 'error');
   }
   if (normalizePassphrase(pass) !== normalizePassphrase(confirmation)) {
-    return setStatus('Les deux phrases de passe ne sont pas identiques.', 'error');
+    return setStatus('Les deux mots de passe ne sont pas identiques.', 'error');
   }
   if (assessPassphrase(pass).weak && !$('weak-accept').checked) {
     $('weak-warning').hidden = false;
-    return setStatus('Phrase faible : choisissez-en une plus longue, ou cochez la case pour confirmer.', 'error');
+    return setStatus('Mot de passe faible : choisissez-en un plus long, ou cochez la case pour confirmer.', 'error');
   }
 
   const gen = generation;
@@ -257,7 +257,7 @@ async function onEncrypt() {
     $('enc-pass').value = '';
     $('enc-pass2').value = '';
     updateStrength();
-    setStatus('Message chiffré. Le texte en clair et la phrase de passe ont été effacés de la page.', 'ok');
+    setStatus('Message chiffré. Le texte en clair et le mot de passe ont été effacés de la page.', 'ok');
   } catch (err) {
     setStatus(errorText(err), 'error');
   } finally {
@@ -272,7 +272,7 @@ async function onDecrypt() {
   const token = $('dec-in').value;
   let pass = $('dec-pass').value;
   if (token.trim() === '') return setStatus('Collez le message chiffré.', 'error');
-  if (normalizePassphrase(pass).length === 0) return setStatus('Saisissez la phrase de passe.', 'error');
+  if (normalizePassphrase(pass).length === 0) return setStatus('Saisissez le mot de passe.', 'error');
 
   // Lecture des paramètres sans calcul : un message piégé pourrait demander
   // un calcul assez lourd pour bloquer l'appareil.
@@ -424,7 +424,7 @@ function onDownload() {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
   setStatus(
-    `Fichier « ${FILE_NAME} » enregistré. Envoyez-le en pièce jointe par un canal, et la phrase de passe par un autre.`,
+    `Fichier « ${FILE_NAME} » enregistré. Envoyez-le en pièce jointe par un canal, et le mot de passe par un autre.`,
     'ok',
   );
 }
@@ -472,7 +472,7 @@ function loadFromFragment() {
   }
   if (token === null) return;
   showReceived(token, true);
-  setStatus('Message chargé depuis le lien. Saisissez la phrase de passe, puis cliquez sur « Déchiffrer ».', 'info');
+  setStatus('Message chargé depuis le lien. Saisissez le mot de passe, puis cliquez sur « Déchiffrer ».', 'info');
   $('dec-pass').focus();
 }
 
@@ -487,7 +487,7 @@ async function loadFile(file) {
   }
   if (!isValidToken(token, Infinity)) return setStatus(FILE_ERROR, 'error');
   showReceived(token, false);
-  setStatus('Fichier chargé. Saisissez la phrase de passe, puis cliquez sur « Déchiffrer ».', 'info');
+  setStatus('Fichier chargé. Saisissez le mot de passe, puis cliquez sur « Déchiffrer ».', 'info');
   $('dec-pass').focus();
 }
 
@@ -548,7 +548,7 @@ async function clearClipboard() {
 // Rappels ajoutés au message de copie, selon ce qui a été copié.
 const COPY_NOTES = {
   passphrase:
-    ' Ne collez jamais la phrase dans la conversation où vous envoyez le message chiffré : ' +
+    ' Ne collez jamais le mot de passe dans la conversation où vous envoyez le message chiffré : ' +
     'transmettez-la par un autre moyen (appel, de vive voix).',
 };
 

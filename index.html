@@ -7,7 +7,7 @@
   <meta name="google" content="notranslate">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
-  <meta name="description" content="Chiffrez un message avec une phrase de passe, directement dans votre navigateur.">
+  <meta name="description" content="Chiffrez un message avec un mot de passe, directement dans votre navigateur.">
   <title>Cipherline — chiffrer un message</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
@@ -22,7 +22,7 @@
   <div class="page" id="app">
     <header class="masthead">
       <h1><img src="favicon.svg" alt="" width="28" height="28"> Cipherline</h1>
-      <p class="tagline">Chiffrez un message avec une phrase de passe. Tout se passe sur votre appareil : rien n'est envoyé ni enregistré.</p>
+      <p class="tagline">Chiffrez un message avec un mot de passe. Tout se passe sur votre appareil : rien n'est envoyé ni enregistré.</p>
     </header>
 
     <div class="tabs" role="tablist" aria-label="Mode">
@@ -39,8 +39,8 @@
 
       <div class="field">
         <div class="label-row">
-          <label for="enc-pass">Phrase de passe</label>
-          <button type="button" class="link" id="btn-generate">Proposer une phrase</button>
+          <label for="enc-pass">Mot de passe</label>
+          <button type="button" class="link" id="btn-generate">Proposer un mot de passe</button>
         </div>
         <div class="pass-row">
           <input type="password" id="enc-pass" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no" aria-describedby="strength-label strength-hints pass-note">
@@ -48,24 +48,24 @@
         </div>
         <div class="generated-row" id="generated-row" hidden>
           <p class="generated" id="generated" translate="no"></p>
-          <button type="button" class="icon-button" id="btn-copy-pass" data-copy="enc-pass" data-copy-note="passphrase" aria-label="Copier la phrase de passe" title="Copier la phrase de passe">
+          <button type="button" class="icon-button" id="btn-copy-pass" data-copy="enc-pass" data-copy-note="passphrase" aria-label="Copier le mot de passe" title="Copier le mot de passe">
             <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
           </button>
         </div>
         <div class="strength" id="strength" data-score="none" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         <p class="strength-label" id="strength-label" aria-live="polite"></p>
         <ul class="hints" id="strength-hints"></ul>
-        <p class="note" id="pass-note">Si le navigateur propose d'enregistrer cette phrase, refusez.</p>
+        <p class="note" id="pass-note">Si le navigateur propose d'enregistrer ce mot de passe, refusez.</p>
       </div>
 
       <div class="field">
-        <label for="enc-pass2">Confirmez la phrase de passe</label>
+        <label for="enc-pass2">Confirmez le mot de passe</label>
         <input type="password" id="enc-pass2" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no">
       </div>
 
       <div class="weak-warning" id="weak-warning" hidden>
-        <p><strong>Phrase trop facile à deviner.</strong> Un ordinateur peut essayer des millions de prénoms, dates et
-          expressions connues. Le plus sûr : cliquez sur « Proposer une phrase » pour obtenir 6 mots tirés au hasard.</p>
+        <p><strong>Mot de passe trop facile à deviner.</strong> Un ordinateur peut essayer des millions de prénoms, dates et
+          expressions connues. Le plus sûr : cliquez sur « Proposer un mot de passe » pour obtenir 6 mots tirés au hasard.</p>
         <label class="check"><input type="checkbox" id="weak-accept"> Je comprends le risque et je l'utilise quand même</label>
       </div>
 
@@ -99,8 +99,8 @@
     <!-- ======================== Déchiffrer ======================== -->
     <section class="panel" role="tabpanel" id="panel-decrypt" aria-labelledby="tab-decrypt" hidden>
       <div class="link-note" id="dec-from-link" hidden>
-        <p><strong>Message chargé depuis le lien.</strong> Il ne reste qu'à saisir la phrase de passe.</p>
-        <p>Avant de la taper, vérifiez que la barre d'adresse affiche exactement <strong translate="no" id="official-host"></strong>.
+        <p><strong>Message chargé depuis le lien.</strong> Il ne reste qu'à saisir le mot de passe.</p>
+        <p>Avant de le taper, vérifiez que la barre d'adresse affiche exactement <strong translate="no" id="official-host"></strong>.
           Si la page s'est ouverte à l'intérieur d'une application (Messenger, Instagram…), ouvrez plutôt le lien reçu
           dans votre navigateur (appui long sur le lien, puis « Ouvrir dans le navigateur »).</p>
       </div>
@@ -116,7 +116,7 @@
       </div>
 
       <div class="field">
-        <label for="dec-pass">Phrase de passe</label>
+        <label for="dec-pass">Mot de passe</label>
         <div class="pass-row">
           <input type="password" id="dec-pass" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no">
           <button type="button" class="ghost toggle-visibility" data-targets="dec-pass" aria-pressed="false">Afficher</button>

@@ -94,15 +94,6 @@ html:not(.ready) #app {
   color: var(--muted);
 }
 
-.rule {
-  margin: 0 0 20px;
-  padding: 10px 14px;
-  border-left: 4px solid var(--accent);
-  background: var(--accent-soft);
-  border-radius: 0 var(--radius) var(--radius) 0;
-  font-size: 0.93rem;
-}
-
 /* ---- Onglets ---- */
 .tabs {
   display: flex;
@@ -359,12 +350,6 @@ button:disabled {
 
 .result textarea {
   margin-bottom: 10px;
-}
-
-.reminder {
-  margin: 12px 0 0;
-  font-size: 0.92rem;
-  color: var(--muted);
 }
 
 /* ---- Partage par lien et fichier ---- */

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr" translate="no">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Chiffrez un message avec une phrase de passe, directement dans votre navigateur.">
+  <title>Cipherline — chiffrer un message</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="vendor/hash-wasm/argon2.umd.min.js"></script>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <noscript>
+    <p class="noscript">Cette page a besoin de JavaScript pour chiffrer et déchiffrer dans votre navigateur.</p>
+  </noscript>
+
+  <div class="page" id="app">
+    <header class="masthead">
+      <h1><img src="favicon.svg" alt="" width="28" height="28"> Cipherline</h1>
+      <p class="tagline">Chiffrez un message avec une phrase de passe. Tout se passe sur votre appareil : rien n'est envoyé ni enregistré.</p>
+    </header>
+
+    <aside class="rule" aria-label="Règle des deux canaux">
+      <strong>Règle d'or :</strong> envoyez le message chiffré par un canal (WhatsApp, mail, SMS)
+      et la phrase de passe par un autre (appel téléphonique, de vive voix). <strong>Jamais les deux ensemble.</strong>
+    </aside>
+
+    <div class="tabs" role="tablist" aria-label="Mode">
+      <button type="button" role="tab" id="tab-encrypt" aria-controls="panel-encrypt" aria-selected="true">Chiffrer</button>
+      <button type="button" role="tab" id="tab-decrypt" aria-controls="panel-decrypt" aria-selected="false" tabindex="-1">Déchiffrer</button>
+    </div>
+
+    <!-- ======================== Chiffrer ======================== -->
+    <section class="panel" role="tabpanel" id="panel-encrypt" aria-labelledby="tab-encrypt">
+      <div class="field">
+        <label for="enc-plain">Message à chiffrer</label>
+        <textarea id="enc-plain" rows="8" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no" placeholder="Saisissez ou collez votre message…"></textarea>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <label for="enc-pass">Phrase de passe</label>
+          <button type="button" class="link" id="btn-generate">Proposer une phrase</button>
+        </div>
+        <div class="pass-row">
+          <input type="password" id="enc-pass" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no" aria-describedby="strength-label strength-hints pass-note">
+          <button type="button" class="ghost toggle-visibility" data-targets="enc-pass enc-pass2" aria-pressed="false">Afficher</button>
+        </div>
+        <p class="generated" id="generated" translate="no" hidden></p>
+        <div class="strength" id="strength" data-score="none" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="strength-label" id="strength-label" aria-live="polite"></p>
+        <ul class="hints" id="strength-hints"></ul>
+        <p class="note" id="pass-note">Si le navigateur propose d'enregistrer cette phrase, refusez.</p>
+      </div>
+
+      <div class="field">
+        <label for="enc-pass2">Confirmez la phrase de passe</label>
+        <input type="password" id="enc-pass2" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no">
+      </div>
+
+      <div class="weak-warning" id="weak-warning" hidden>
+        <p><strong>Phrase trop facile à deviner.</strong> Un ordinateur peut essayer des millions de prénoms, dates et
+          expressions connues. Le plus sûr : cliquez sur « Proposer une phrase » pour obtenir 6 mots tirés au hasard.</p>
+        <label class="check"><input type="checkbox" id="weak-accept"> Je comprends le risque et je l'utilise quand même</label>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="btn-encrypt">Chiffrer</button>
+      </div>
+
+      <div class="result" id="enc-result" hidden>
+        <div class="share-link" id="share-link" hidden>
+          <label for="enc-link">Lien à envoyer par un premier canal</label>
+          <textarea id="enc-link" rows="3" readonly autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no"></textarea>
+          <p class="meta" id="enc-link-meta"></p>
+        </div>
+
+        <div class="weak-warning" id="share-long" hidden>
+          <p id="share-long-text"></p>
+          <button type="button" class="link" id="btn-force-link" hidden>Générer quand même le lien</button>
+        </div>
+
+        <label for="enc-out">Message chiffré (texte)</label>
+        <textarea id="enc-out" rows="6" readonly autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no"></textarea>
+        <div class="actions" id="share-actions">
+          <button type="button" class="primary" id="btn-copy-link" data-copy="enc-link" hidden>Copier le lien</button>
+          <button type="button" class="ghost" id="btn-copy-text" data-copy="enc-out">Copier le texte</button>
+          <button type="button" class="ghost" id="btn-download" hidden>Télécharger un fichier chiffré</button>
+          <span class="meta" id="enc-meta"></span>
+        </div>
+        <p class="reminder">Le lien et le texte contiennent seulement le message chiffré, jamais la phrase de passe.
+          Envoyez-les par un canal (WhatsApp, mail, SMS), et la phrase par un <strong>autre</strong> moyen (appel, de vive voix).
+          <strong>Jamais les deux ensemble.</strong></p>
+      </div>
+    </section>
+
+    <!-- ======================== Déchiffrer ======================== -->
+    <section class="panel" role="tabpanel" id="panel-decrypt" aria-labelledby="tab-decrypt" hidden>
+      <div class="link-note" id="dec-from-link" hidden>
+        <p><strong>Message chargé depuis le lien.</strong> Il ne reste qu'à saisir la phrase de passe.</p>
+        <p>Avant de la taper, vérifiez que la barre d'adresse affiche exactement <strong translate="no" id="official-host"></strong>.
+          Si la page s'est ouverte à l'intérieur d'une application (Messenger, Instagram…), ouvrez plutôt le lien reçu
+          dans votre navigateur (appui long sur le lien, puis « Ouvrir dans le navigateur »).</p>
+      </div>
+
+      <div class="field drop-zone" id="dec-drop">
+        <label for="dec-in">Message chiffré reçu</label>
+        <textarea id="dec-in" rows="6" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no" placeholder="Collez ici le message chiffré…"></textarea>
+        <div class="file-row">
+          <input type="file" id="dec-file" class="visually-hidden" accept=".txt,.cipher,text/plain">
+          <label for="dec-file" class="ghost file-button">Ouvrir un fichier chiffré</label>
+          <span class="meta">ou glissez-déposez le fichier ici</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="dec-pass">Phrase de passe</label>
+        <div class="pass-row">
+          <input type="password" id="dec-pass" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no">
+          <button type="button" class="ghost toggle-visibility" data-targets="dec-pass" aria-pressed="false">Afficher</button>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="primary" id="btn-decrypt">Déchiffrer</button>
+      </div>
+
+      <div class="result" id="dec-result" hidden>
+        <div class="label-row">
+          <label for="dec-out">Message en clair</label>
+          <button type="button" class="link" id="btn-reveal" aria-pressed="false" aria-controls="dec-out">Afficher le message</button>
+        </div>
+        <p class="masked" id="dec-masked">Message masqué pour éviter les regards indiscrets.</p>
+        <textarea id="dec-out" rows="8" readonly hidden autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no"></textarea>
+        <div class="actions">
+          <button type="button" class="primary" data-copy="dec-out">Copier</button>
+          <span class="meta" id="dec-meta"></span>
+        </div>
+        <p class="note">Mieux vaut lire ou recopier un mot de passe que le copier : le texte copié peut rester dans l'historique du presse-papier (Win+V sous Windows, clavier du téléphone).</p>
+      </div>
+    </section>
+
+    <div class="status" id="status" role="status" aria-live="polite" hidden>
+      <span class="spinner" id="spinner" aria-hidden="true" hidden></span>
+      <span id="status-text"></span>
+    </div>
+
+    <div class="clear-all">
+      <button type="button" class="danger" id="btn-clear">Tout effacer</button>
+    </div>
+
+    <footer class="footer">
+      <p>Chiffrement AES-256-GCM, clé dérivée par Argon2id. Le code est public : sans la phrase de passe, il ne permet pas de lire un message.</p>
+      <p>Les champs s'effacent seuls après <span id="idle-minutes">5</span> minutes d'inactivité. Rien n'est conservé quand vous fermez la page.</p>
+    </footer>
+  </div>
+</body>
+</html>

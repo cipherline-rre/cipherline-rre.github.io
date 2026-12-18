@@ -659,8 +659,6 @@ function init() {
   }
   document.documentElement.classList.add('ready');
 
-  $('idle-minutes').textContent = String(Math.round(INACTIVITY_CLEAR_MS / 60000));
-
   initTabs();
   initVisibilityToggles();
   $('enc-pass').addEventListener('input', updateStrength);

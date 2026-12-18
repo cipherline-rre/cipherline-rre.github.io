@@ -25,11 +25,6 @@
       <p class="tagline">Chiffrez un message avec une phrase de passe. Tout se passe sur votre appareil : rien n'est envoyé ni enregistré.</p>
     </header>
 
-    <aside class="rule" aria-label="Règle des deux canaux">
-      <strong>Règle d'or :</strong> envoyez le message chiffré par un canal (WhatsApp, mail, SMS)
-      et la phrase de passe par un autre (appel téléphonique, de vive voix). <strong>Jamais les deux ensemble.</strong>
-    </aside>
-
     <div class="tabs" role="tablist" aria-label="Mode">
       <button type="button" role="tab" id="tab-encrypt" aria-controls="panel-encrypt" aria-selected="true">Chiffrer</button>
       <button type="button" role="tab" id="tab-decrypt" aria-controls="panel-decrypt" aria-selected="false" tabindex="-1">Déchiffrer</button>
@@ -93,9 +88,6 @@
           <button type="button" class="ghost" id="btn-download" hidden>Télécharger un fichier chiffré</button>
           <span class="meta" id="enc-meta"></span>
         </div>
-        <p class="reminder">Le lien et le texte contiennent seulement le message chiffré, jamais la phrase de passe.
-          Envoyez-les par un canal (WhatsApp, mail, SMS), et la phrase par un <strong>autre</strong> moyen (appel, de vive voix).
-          <strong>Jamais les deux ensemble.</strong></p>
       </div>
     </section>
 
@@ -155,8 +147,7 @@
     </div>
 
     <footer class="footer">
-      <p>Chiffrement AES-256-GCM, clé dérivée par Argon2id. Le code est public : sans la phrase de passe, il ne permet pas de lire un message.</p>
-      <p>Les champs s'effacent seuls après <span id="idle-minutes">5</span> minutes d'inactivité. Rien n'est conservé quand vous fermez la page.</p>
+      <p>Chiffrement AES-256-GCM, clé dérivée par Argon2id.</p>
     </footer>
   </div>
 </body>

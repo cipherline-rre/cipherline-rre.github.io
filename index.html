@@ -46,7 +46,12 @@
           <input type="password" id="enc-pass" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" data-lt-active="false" translate="no" aria-describedby="strength-label strength-hints pass-note">
           <button type="button" class="ghost toggle-visibility" data-targets="enc-pass enc-pass2" aria-pressed="false">Afficher</button>
         </div>
-        <p class="generated" id="generated" translate="no" hidden></p>
+        <div class="generated-row" id="generated-row" hidden>
+          <p class="generated" id="generated" translate="no"></p>
+          <button type="button" class="icon-button" id="btn-copy-pass" data-copy="enc-pass" data-copy-note="passphrase" aria-label="Copier la phrase de passe" title="Copier la phrase de passe">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+        </div>
         <div class="strength" id="strength" data-score="none" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
         <p class="strength-label" id="strength-label" aria-live="polite"></p>
         <ul class="hints" id="strength-hints"></ul>

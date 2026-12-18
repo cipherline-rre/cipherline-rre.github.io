@@ -196,6 +196,36 @@ button:focus-visible {
   text-underline-offset: 3px;
 }
 
+.generated-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin: 8px 0 0;
+}
+
+.generated-row .generated {
+  flex: 1 1 auto;
+  margin: 0;
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+}
+
+.icon-button:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .generated {
   margin: 8px 0 0;
   padding: 10px 12px;

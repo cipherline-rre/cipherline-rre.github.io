@@ -165,7 +165,7 @@ function onGenerate() {
   updateStrength();
   // Affichée en entier (le champ coupe les longues phrases sur mobile).
   $('generated').textContent = phrase;
-  $('generated').hidden = false;
+  $('generated-row').hidden = false;
   setStatus(
     'Phrase proposée. Notez-la ou dictez-la au destinataire par un autre moyen (appel, de vive voix) : elle n’est enregistrée nulle part.',
     'info',
@@ -200,7 +200,7 @@ function updateStrength() {
   $('weak-accept').checked = false;
   if (value !== $('generated').textContent) {
     $('generated').textContent = '';
-    $('generated').hidden = true;
+    $('generated-row').hidden = true;
   }
   if (value === '') {
     meter.dataset.score = 'none';
@@ -545,6 +545,13 @@ async function clearClipboard() {
   }
 }
 
+// Rappels ajoutés au message de copie, selon ce qui a été copié.
+const COPY_NOTES = {
+  passphrase:
+    ' Ne collez jamais la phrase dans la conversation où vous envoyez le message chiffré : ' +
+    'transmettez-la par un autre moyen (appel, de vive voix).',
+};
+
 async function onCopy(button) {
   const field = $(button.dataset.copy);
   const text = field.value;
@@ -557,7 +564,8 @@ async function onCopy(button) {
       clipboardDue = false;
       clearTimeout(clipboardTimer);
       clipboardTimer = setTimeout(clearClipboard, CLIPBOARD_CLEAR_MS);
-      setStatus(`Copié. Le presse-papier sera vidé dans ${seconds} secondes.`, 'ok');
+      const note = COPY_NOTES[button.dataset.copyNote] || '';
+      setStatus(`Copié. Le presse-papier sera vidé dans ${seconds} secondes.${note}`, 'ok');
       return;
     } catch {
       /* repli ci-dessous */
